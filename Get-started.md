@@ -1,5 +1,3 @@
-# Get started
-
 This guide covers how to start a conversation with Steward, either directly in the editor or through the chat interface.
 
 ## Starting a conversation in the chat
