@@ -39,6 +39,7 @@ The skill will be ignored until you remove the `disabled` field or set it to `fa
 
 You can find ready-to-use skills for Obsidian from the community:
 
+- [Steward Skills](https://github.com/googlicius/obsidian-steward/tree/main/skills) — Skills included in the Steward repo (e.g., User-defined command)
 - [Obsidian Skills](https://github.com/kepano/obsidian-skills) — Official Obsidian skills for Bases, Canvas, and Markdown
 
 Download the skill files and place them in your `Steward/Skills` folder to start using them.
