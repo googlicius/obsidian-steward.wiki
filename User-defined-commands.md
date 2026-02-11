@@ -179,3 +179,4 @@ Example commands:
 
 - Link system prompts to a heading in the current note (e.g., `[[#Instructions]]`) to keep your prompts alongside the command definition. This makes editing easier and lets you use full markdown formatting.
 - Test your commands thoroughly by fine-tuning system prompts, providing constructed outputs, one or few-shot examples, and iterating until they work as expected.
+- There is also a [User-defined command skill](https://github.com/googlicius/obsidian-steward/tree/main/skills) available in the Steward Skills repo that helps you create and manage user-defined commands. See [Skills](Skills) for more details.
