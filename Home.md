@@ -9,8 +9,8 @@ Steward is an Obsidian plugin that utilizes Large Language Models (LLMs) to inte
 - [Edit](Edit.md) — Edit notes with various modes (replace, insert, table operations, pattern-based)
 - [Update frontmatter](Update-frontmatter.md) — Update YAML frontmatter properties of notes
 - [Search](Search.md) — Fast BM25-based search with AI-powered natural language queries
-- [Skills](Skills.md) — Extend Steward with domain-specific knowledge for specialized tasks
-- [User-defined commands](User-defined-commands.md) — Create custom commands to automate workflows
+- [Skills](Skills) — Extend Steward with domain-specific knowledge for specialized tasks
+- [User-defined commands](User-defined-commands) — Create custom commands to automate workflows
 - [Settings](Settings.md) — Plugin settings and configuration
 
 ## Quick start
