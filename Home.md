@@ -4,14 +4,14 @@ Steward is an Obsidian plugin that utilizes Large Language Models (LLMs) to inte
 
 ## Pages
 
-- [Get started](Get-started.md) — How to start a new conversation in the editor or in the chat
-- [Read content](Read-content.md) — Read notes, images, and specific content blocks
-- [Edit](Edit.md) — Edit notes with various modes (replace, insert, table operations, pattern-based)
-- [Update frontmatter](Update-frontmatter.md) — Update YAML frontmatter properties of notes
-- [Search](Search.md) — Fast BM25-based search with AI-powered natural language queries
+- [Get started](Get-started) — How to start a new conversation in the editor or in the chat
+- [Read content](Read-content) — Read notes, images, and specific content blocks
+- [Edit](Edit) — Edit notes with various modes (replace, insert, table operations, pattern-based)
+- [Update frontmatter](Update-frontmatter) — Update YAML frontmatter properties of notes
+- [Search](Search) — Fast BM25-based search with AI-powered natural language queries
 - [Skills](Skills) — Extend Steward with domain-specific knowledge for specialized tasks
 - [User-defined commands](User-defined-commands) — Create custom commands to automate workflows
-- [Settings](Settings.md) — Plugin settings and configuration
+- [Settings](Settings) — Plugin settings and configuration
 
 ## Quick start
 
