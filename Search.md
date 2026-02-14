@@ -51,7 +51,9 @@ You can search frontmatter properties with comparison operators:
 ```
 /search Notes with priority greater than 3
 /search Notes where rating is at least 4
+/search Notes are created last week
 /search Tasks with status not equal to "done"
+/search Tasks are still within due date
 ```
 
 ## Tips
