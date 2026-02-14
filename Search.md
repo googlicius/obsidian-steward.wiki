@@ -35,6 +35,25 @@ Type `/search` followed by your query in natural language:
 
 Steward uses the AI to break your query into keywords, file names, folders, tags, and frontmatter properties to find the most relevant notes.
 
+#### Property operators
+
+You can search frontmatter properties with comparison operators:
+
+| Operator | Description |
+|----------|-------------|
+| `==` | equals (default) |
+| `!=` | not equal |
+| `>` | greater than |
+| `<` | less than |
+| `>=` | greater than or equal |
+| `<=` | less than or equal |
+
+```
+/search Notes with priority greater than 3
+/search Notes where rating is at least 4
+/search Tasks with status not equal to "done"
+```
+
 ## Tips
 
 - Use **tags** or wrap your queries in **quotation marks** for instant results (no AI round-trip).
