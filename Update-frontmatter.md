@@ -22,6 +22,7 @@ Reference files from a previous command result — such as search results, a lis
 ```
 
 The artifact can come from any of these:
+
 - **Search results** — notes returned by a search command
 - **Listed notes** — notes from a vault list command
 - **Created notes** — notes that were just created

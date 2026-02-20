@@ -36,26 +36,26 @@ steps:
 
 ### Command-level fields
 
-| Field | Required | Description |
-| --- | --- | --- |
-| `command_name` | Yes | The name to invoke your command (e.g., `/clean-up`) |
-| `query_required` | No | If `true`, the command requires user input after the prefix |
-| `model` | No | The model to use for all steps in this command |
-| `system_prompt` | No | Additional system prompts that apply to all steps (see [Adding system prompts](#adding-system-prompts)) |
-| `use_tool` | No | If `false`, do not send tool usage instructions |
-| `hidden` | No | If `true`, the command will not appear in the command menu |
-| `triggers` | No | Automatically execute commands when files match specified criteria (see [Automated triggers](#automated-triggers)) |
-| `steps` | Yes | The sequence of built-in or user-defined commands to execute |
+| Field            | Required | Description                                                                                                        |
+| ---------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| `command_name`   | Yes      | The name to invoke your command (e.g., `/clean-up`)                                                                |
+| `query_required` | No       | If `true`, the command requires user input after the prefix                                                        |
+| `model`          | No       | The model to use for all steps in this command                                                                     |
+| `system_prompt`  | No       | Additional system prompts that apply to all steps (see [Adding system prompts](#adding-system-prompts))            |
+| `use_tool`       | No       | If `false`, do not send tool usage instructions                                                                    |
+| `hidden`         | No       | If `true`, the command will not appear in the command menu                                                         |
+| `triggers`       | No       | Automatically execute commands when files match specified criteria (see [Automated triggers](#automated-triggers)) |
+| `steps`          | Yes      | The sequence of built-in or user-defined commands to execute                                                       |
 
 ### Step-level fields
 
-| Field | Required | Description |
-| --- | --- | --- |
-| `name` | No | The step name (e.g., `read`, `edit`, `search`, `vault`, `generate`). Activates the corresponding tools for this step. Use `generate` for direct AI responses without tools. |
-| `system_prompt` | No | Additional system prompts for this step (see [Adding system prompts](#adding-system-prompts)) |
-| `query` | Conditional | The query to send to Steward. Use `$from_user` as a placeholder for user input. Required if `query_required` is `true`. |
-| `model` | No | The model to use for this step (overrides command-level model) |
-| `no_confirm` | No | If `true`, skips confirmation prompts for this step |
+| Field           | Required    | Description                                                                                                                                                                 |
+| --------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`          | No          | The step name (e.g., `read`, `edit`, `search`, `vault`, `generate`). Activates the corresponding tools for this step. Use `generate` for direct AI responses without tools. |
+| `system_prompt` | No          | Additional system prompts for this step (see [Adding system prompts](#adding-system-prompts))                                                                               |
+| `query`         | Conditional | The query to send to Steward. Use `$from_user` as a placeholder for user input. Required if `query_required` is `true`.                                                     |
+| `model`         | No          | The model to use for this step (overrides command-level model)                                                                                                              |
+| `no_confirm`    | No          | If `true`, skips confirmation prompts for this step                                                                                                                         |
 
 ## Adding system prompts
 
@@ -96,11 +96,11 @@ steps:
 
 Reference the content of other notes in your vault using Obsidian links:
 
-| Syntax | Behavior |
-| --- | --- |
-| `[[Note Name]]` | Full content of the linked note |
-| `[[Note Name#Heading]]` | Content under a specific heading in the linked note |
-| `[[#Heading]]` | Content under a heading in the **current note** (where the command is defined) |
+| Syntax                  | Behavior                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| `[[Note Name]]`         | Full content of the linked note                                                |
+| `[[Note Name#Heading]]` | Content under a specific heading in the linked note                            |
+| `[[#Heading]]`          | Content under a heading in the **current note** (where the command is defined) |
 
 You can update the linked notes independently of your command definition.
 
@@ -132,19 +132,19 @@ steps:
 
 ### Trigger fields
 
-| Field | Required | Description |
-| --- | --- | --- |
-| `events` | Yes | List of events to watch: `create`, `modify`, `delete` |
-| `folders` | No | Folder paths to watch (e.g., `["Inbox", "Daily Notes"]`) |
-| `patterns` | No | Pattern matching criteria (all must match) |
+| Field      | Required | Description                                              |
+| ---------- | -------- | -------------------------------------------------------- |
+| `events`   | Yes      | List of events to watch: `create`, `modify`, `delete`    |
+| `folders`  | No       | Folder paths to watch (e.g., `["Inbox", "Daily Notes"]`) |
+| `patterns` | No       | Pattern matching criteria (all must match)               |
 
 **Pattern fields:**
 
-| Field | Description |
-| --- | --- |
-| `tags` | Tags to match (e.g., `["#todo", "#review"]` or `"#todo"`) |
-| `content` | Regex pattern to match file content |
-| *(any property)* | Any frontmatter property name (e.g., `status: "draft"`, `priority: ["high", "urgent"]`) |
+| Field            | Description                                                                             |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `tags`           | Tags to match (e.g., `["#todo", "#review"]` or `"#todo"`)                               |
+| `content`        | Regex pattern to match file content                                                     |
+| _(any property)_ | Any frontmatter property name (e.g., `status: "draft"`, `priority: ["high", "urgent"]`) |
 
 ### How triggers work
 
@@ -157,12 +157,12 @@ steps:
 
 These placeholders are replaced with actual values when the command executes:
 
-| Placeholder | Description |
-| --- | --- |
+| Placeholder  | Description                            |
+| ------------ | -------------------------------------- |
 | `$file_name` | The file name that triggered a command |
-| `$from_user` | User input |
-| `$steward` | Steward folder path |
-| `$steward` | Current active file path |
+| `$from_user` | User input                             |
+| `$steward`   | Steward folder path                    |
+| `$steward`   | Current active file path               |
 
 ## Community commands
 

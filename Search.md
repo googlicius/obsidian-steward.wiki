@@ -39,14 +39,14 @@ Steward uses the AI to break your query into keywords, file names, folders, tags
 
 You can search frontmatter properties with comparison operators:
 
-| Operator | Description |
-|----------|-------------|
-| `==` | equals (default) |
-| `!=` | not equal |
-| `>` | greater than |
-| `<` | less than |
-| `>=` | greater than or equal |
-| `<=` | less than or equal |
+| Operator | Description           |
+| -------- | --------------------- |
+| `==`     | equals (default)      |
+| `!=`     | not equal             |
+| `>`      | greater than          |
+| `<`      | less than             |
+| `>=`     | greater than or equal |
+| `<=`     | less than or equal    |
 
 ```
 /search Notes with priority greater than 3

@@ -28,11 +28,11 @@ This is useful when you want to work within the context of a specific note, for 
 
 Type `/ ?` to see the full list of available commands. Steward has three standard (built-in) commands:
 
-| Command | Description |
-| --- | --- |
+| Command  | Description                 |
+| -------- | --------------------------- |
 | `search` | Search your vault for notes |
-| `speech` | Speech-related commands |
-| `image` | Image generation |
+| `speech` | Speech-related commands     |
+| `image`  | Image generation            |
 
 Other capabilities like reading content, editing notes, managing vault files, and updating frontmatter are **tools** that Steward activates automatically for the specific task at hand. You don't need to invoke them directly — just describe what you want and Steward will use the right tools.
 
