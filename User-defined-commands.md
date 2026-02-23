@@ -157,12 +157,12 @@ steps:
 
 These placeholders are replaced with actual values when the command executes:
 
-| Placeholder  | Description                            |
-| ------------ | -------------------------------------- |
-| `$file_name` | The file name that triggered a command |
-| `$from_user` | User input                             |
-| `$steward`   | Steward folder path                    |
-| `$active_file`   | Current active file path               |
+| Placeholder    | Description                            |
+| -------------- | -------------------------------------- |
+| `$file_name`   | The file name that triggered a command |
+| `$from_user`   | User input                             |
+| `$steward`     | Steward folder path                    |
+| `$active_file` | Current active file path               |
 
 ## Community commands
 
