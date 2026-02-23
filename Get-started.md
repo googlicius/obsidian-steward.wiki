@@ -21,6 +21,7 @@ This is useful when you want to work within the context of a specific note, for 
 
 - **New lines in input:** Press `Shift+Enter` to add a new line in your command input (uses 2-space indentation).
 - **Change the model:** Type `m:` or `model:` in the input and select from the dropdown.
+- **Reference files and folders:** Type `@` after a command to search and attach files or folders as context for your request.
 - **Stop a running command:** Press `ESC` or type `Stop` in the command input.
 - **Revert changes:** Type `Undo` in the command input to revert the last change.
 
