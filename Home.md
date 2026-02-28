@@ -10,6 +10,7 @@ Steward is an autonomous AI agent for Obsidian, powered by Large Language Models
 - [Update frontmatter](https://github.com/googlicius/obsidian-steward/wiki/Update-frontmatter) — Update YAML frontmatter properties of notes
 - [Search](https://github.com/googlicius/obsidian-steward/wiki/Search) — Fast BM25-based search with AI-powered natural language queries
 - [Skills](https://github.com/googlicius/obsidian-steward/wiki/Skills) — Extend Steward with domain-specific knowledge for specialized tasks
+- [Guardrails](https://github.com/googlicius/obsidian-steward/wiki/Guardrails) — Restrict AI access to specific folders and files
 - [User-defined commands](https://github.com/googlicius/obsidian-steward/wiki/User-defined-commands) — Create custom commands to automate workflows
 - [Revert](https://github.com/googlicius/obsidian-steward/wiki/Revert) — Undo any action performed by Steward
 - [Settings](https://github.com/googlicius/obsidian-steward/wiki/Settings) — Plugin settings and configuration
@@ -47,6 +48,7 @@ Steward/
 ├── Conversations/  # Archives past conversations
 ├── Docs/           # Fetched documents from the repo
 ├── Release notes/  # Release notes of Steward
+├── Rules/          # Guardrails rules (one file per rule)
 ├── Skills/         # Agent skills for domain-specific knowledge
 ├── Trash/          # Stores deleted files
 └── Steward chat.md # Current active conversation
