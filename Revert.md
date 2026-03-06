@@ -2,29 +2,28 @@ All actions performed by Steward can be reverted. Each action creates an **artif
 
 ## Usage
 
-### Undo the latest action
+Type:
 
-Simply type:
-
-```
+```text
 / Undo
 ```
 
-This reverts the most recent action in the current conversation.
+Steward will revert the previous query block, including operations performed by spawned subagents.
 
-### Undo a specific action
+## Scope
 
-If you want to revert a specific action rather than the latest one, provide the artifact ID:
+Revert includes operations from the latest query, such as:
 
-```
-/ Undo from this artifact ID <artifactId>
-```
+- create
+- delete
+- move
+- rename
+- update frontmatter
+- edit
 
-Artifact IDs are generated when Steward performs actions like editing notes, updating frontmatter, or managing vault files. You can find them in the conversation history.
+## How revert is selected
 
-## How it works
-
-1. Every action Steward performs (edit, update frontmatter, vault operations, etc.) creates an artifact.
-2. The artifact stores the **original state** and the **new state** of the affected files.
-3. When you undo, Steward restores the files to their original state using the artifact data.
-4. You can undo the latest action or target a specific one by its artifact ID.
+- Artifacts are collected from the latest query context in the parent conversation.
+- Subagent conversation links embedded in the parent conversation are also scanned, and their artifacts are included.
+- Artifacts are reverted in reverse chronological order.
+- Revert is best-effort: if one artifact fails, Steward continues reverting the rest and reports failures.
