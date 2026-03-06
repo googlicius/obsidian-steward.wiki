@@ -17,14 +17,14 @@ The AI cannot override existing rules when updating, because each rule lives in 
 
 Create a new `.md` file in `Steward/Rules/` for each rule:
 
-| Field       | Required | Description                                                                 |
-| ----------- | -------- | --------------------------------------------------------------------------- |
-| `name`      | Yes      | Short identifier (e.g. "No secrets access")                                |
-| `targets`   | Yes      | Path patterns: `folder/` for folders, `*.ext` for file types                 |
-| `actions`   | Yes      | Actions to restrict: `read`, `list`, `create`, `edit`, `delete`, `grep`, `move`, `rename`, `copy`, `update_frontmatter` |
-| `instruction` | No    | When set, violations stop processing. When omitted, the AI can try alternatives |
-| `enabled`   | No       | Set to `false` to disable. Default is `true`                                 |
-| `status`    | No       | Auto-generated: `✅ Valid` or `Invalid: <errors>`. Updated when rules are loaded. |
+| Field         | Required | Description                                                                                                                                               |
+| ------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | Yes      | Short identifier (e.g. "No secrets access")                                                                                                               |
+| `targets`     | Yes      | Path patterns: `folder/` for folders, `*.ext` for file types                                                                                              |
+| `actions`     | Yes      | Actions to restrict: `read`, `list`, `create`, `edit`, `delete`, `grep`, `move`, `rename`, `copy`, `update_frontmatter` (`list` also applies to `search`) |
+| `instruction` | No       | When set, violations stop processing. When omitted, the AI can try alternatives                                                                           |
+| `enabled`     | No       | Set to `false` to disable. Default is `true`                                                                                                              |
+| `status`      | No       | Auto-generated: `✅ Valid` or `Invalid: <errors>`. Updated when rules are loaded.                                                                         |
 
 ### Example
 
@@ -33,11 +33,12 @@ Create `Steward/Rules/No secrets.md`:
 ```md
 ---
 name: No secrets access
-targets: ["Secrets/", "*.key", "Credentials/"]
+targets: ['Secrets/', '*.key', 'Credentials/']
 actions: [read, list, create, edit, delete, grep]
-instruction: "Never read, list, create, or modify files in Secrets/ or *.key"
+instruction: 'Never read, list, create, or modify files in Secrets/ or *.key'
 enabled: true
 ---
+
 # No secrets access
 
 This rule blocks access to sensitive files and folders.
