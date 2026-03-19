@@ -9,17 +9,17 @@ Skills are markdown files in the `Steward/Skills` folder. Each skill has:
 - **Frontmatter** with `name` and `description` fields
 - **Body content** with instructions and knowledge about a specific topic
 
-When activated in a conversation, the skill's content is injected into the AI's context so it can handle tasks more effectively.
+When the AI needs domain-specific knowledge, it reads the skill file using the read_content tool so it can handle tasks more effectively.
 
 ## Using skills
 
-Skills are activated **automatically** when the AI detects a relevant task. You can also ask Steward to use a specific skill explicitly:
+Skills are read **on demand** when the AI detects a relevant task. You can also ask Steward to use a specific skill explicitly:
 
 ```
 / Use the obsidian-bases skill to create a table view of my project notes.
 ```
 
-Once activated, skills persist for the **entire conversation**. They remain available even after reopening the app.
+The AI will read the skill file when needed. The read content is stored in the conversation, so it remains available for the rest of the conversation.
 
 ## Disabling a skill
 
