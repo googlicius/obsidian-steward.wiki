@@ -25,7 +25,8 @@ For commands that require user input:
 ```yaml
 command_name: ask
 query_required: true
-use_tool: false
+tools:
+  - switch_agent_capacity
 system_prompt:
   - '[[#Instructions]]'
 steps:
@@ -36,16 +37,16 @@ steps:
 
 ### Command-level fields
 
-| Field            | Required | Description                                                                                                        |
-| ---------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
-| `command_name`   | Yes      | The name to invoke your command (e.g., `/clean-up`)                                                                |
-| `query_required` | No       | If `true`, the command requires user input after the prefix                                                        |
-| `model`          | No       | The model to use for all steps in this command                                                                     |
-| `system_prompt`  | No       | Additional system prompts that apply to all steps (see [Adding system prompts](#adding-system-prompts))            |
-| `use_tool`       | No       | If `false`, do not send tool usage instructions                                                                    |
-| `hidden`         | No       | If `true`, the command will not appear in the command menu                                                         |
-| `triggers`       | No       | Automatically execute commands when files match specified criteria (see [Automated triggers](#automated-triggers)) |
-| `steps`          | Yes      | The sequence of built-in or user-defined commands to execute                                                       |
+| Field            | Required | Description                                                                                                                                                                                                                         |
+| ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command_name`   | Yes      | The name to invoke your command (e.g., `/clean-up`)                                                                                                                                                                                 |
+| `query_required` | No       | If `true`, the command requires user input after the prefix                                                                                                                                                                         |
+| `model`          | No       | The model to use for all steps in this command                                                                                                                                                                                      |
+| `system_prompt`  | No       | Additional system prompts that apply to all steps (see [Adding system prompts](#adding-system-prompts))                                                                                                                             |
+| `tools`          | No       | Super Agent tool names allowed for this command; omit for full set. Example: `[switch_agent_capacity]` for chat-only until the user enables full tools. If more than five tools are listed, `activate_tools` is added when missing. |
+| `hidden`         | No       | If `true`, the command will not appear in the command menu                                                                                                                                                                          |
+| `triggers`       | No       | Automatically execute commands when files match specified criteria (see [Automated triggers](#automated-triggers))                                                                                                                  |
+| `steps`          | Yes      | The sequence of built-in or user-defined commands to execute                                                                                                                                                                        |
 
 ### Step-level fields
 
@@ -61,7 +62,7 @@ steps:
 
 Steward uses a single agent (SuperAgent) whose core system prompt is not editable. However, you can **add** system prompts using the `system_prompt` field. These are appended to the core system prompt, allowing you to provide extra context or instructions.
 
-You can disable sending the core system prompt by setting `use_tool: false`.
+You can limit tools to **direct response** mode by setting `tools: [switch_agent_capacity]` so the user can confirm switching to the full agent when needed.
 
 ### Root-level system prompt
 
