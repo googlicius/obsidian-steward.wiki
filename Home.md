@@ -11,6 +11,7 @@ Steward is an autonomous AI agent for Obsidian, powered by Large Language Models
 - [Search](https://github.com/googlicius/obsidian-steward/wiki/Search) — Fast BM25-based search with AI-powered natural language queries
 - [Skills](https://github.com/googlicius/obsidian-steward/wiki/Skills) — Extend Steward with domain-specific knowledge for specialized tasks
 - [Guardrails](https://github.com/googlicius/obsidian-steward/wiki/Guardrails) — Restrict AI access to specific folders and files
+- [MCP](https://github.com/googlicius/obsidian-steward/wiki/MCP) — Connect Model Context Protocol servers and use their tools in conversations
 - [User-defined commands](https://github.com/googlicius/obsidian-steward/wiki/User-defined-commands) — Create custom commands to automate workflows
 - [Revert](https://github.com/googlicius/obsidian-steward/wiki/Revert) — Undo any action performed by Steward
 - [Settings](https://github.com/googlicius/obsidian-steward/wiki/Settings) — Plugin settings and configuration
@@ -46,6 +47,7 @@ Steward creates the following folder structure in your vault:
 Steward/
 ├── Commands/       # Stores user-defined command definitions
 ├── Conversations/  # Archives past conversations
+├── MCP/            # MCP server definitions (one markdown note per server)
 ├── Docs/           # Fetched documents from the repo
 ├── Release notes/  # Release notes of Steward
 ├── Rules/          # Guardrails rules (one file per rule)
