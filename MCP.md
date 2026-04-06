@@ -7,7 +7,7 @@ Steward can connect to remote **MCP servers** and expose their tools in agent co
 1. You add a `.md` file in `Steward/MCP/` with YAML frontmatter and a fenced JSON block that describes how to reach the server (transport and URL).
 2. Steward loads the note when the vault layout is ready and keeps it in sync when the file is created, modified, or deleted.
 3. A **status** field in frontmatter is maintained automatically (valid vs invalid config).
-5. At runtime, Steward connects to each enabled definition with valid config, discovers tools, and prefixes their names so they are unique across servers.
+4. At runtime, Steward connects to each enabled definition with valid config, discovers tools, and prefixes their names so they are unique across servers.
 
 ## Definition note format
 
@@ -15,12 +15,12 @@ Place each server in its own file, for example `Steward/MCP/My fetch server.md`.
 
 ### Frontmatter
 
-| Field         | Required | Description |
-| ------------- | -------- | ----------- |
-| `name`        | No       | Display name; defaults to the note’s basename |
-| `description` | No       | Short description |
+| Field         | Required | Description                                                                                                |
+| ------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `name`        | No       | Display name; defaults to the note’s basename                                                              |
+| `description` | No       | Short description                                                                                          |
 | `enabled`     | No       | If omitted, Steward writes `enabled: true` when it updates the note. Set to `false` to disable this server |
-| `status`      | No       | Auto-updated: reflects whether the JSON config is valid |
+| `status`      | No       | Auto-updated: reflects whether the JSON config is valid                                                    |
 
 The markdown **body** (outside the JSON block) is optional instructional text for the note; it is not required for the connection itself.
 
@@ -28,11 +28,11 @@ The markdown **body** (outside the JSON block) is optional instructional text fo
 
 Include exactly one fenced `json` block with the server connection settings:
 
-| Field       | Required | Description |
-| ----------- | -------- | ----------- |
-| `transport` | Yes      | `http` or `sse` |
-| `url`       | Yes      | MCP endpoint URL (non-empty) |
-| `headers`   | No       | Optional map of header names to string values |
+| Field       | Required | Description                                                                     |
+| ----------- | -------- | ------------------------------------------------------------------------------- |
+| `transport` | Yes      | `http` or `sse`                                                                 |
+| `url`       | Yes      | MCP endpoint URL (non-empty)                                                    |
+| `headers`   | No       | Optional map of header names to string values                                   |
 | `enabled`   | No       | Defaults to `true`. You can set `false` to disable the server from config alone |
 
 ### Secrets in config
@@ -54,7 +54,6 @@ Frontmatter and optional body text:
 name: Example MCP
 description: Search and fetch tools
 ---
-
 # Example MCP
 ```
 
