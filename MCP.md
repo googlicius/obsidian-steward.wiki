@@ -39,11 +39,13 @@ Include exactly one fenced `json` block with the server connection settings:
 
 You can reference Obsidian **secrets** inside string values with:
 
-`$secret:your_secret_name`
+`$secret:your-secret-key`
+
+![Obsidian Secrets settings: search field and a secret entry using a hyphenated name](assets/secret-example.png)
 
 Steward resolves the name against the vault’s secret storage. If a name is missing, the placeholder is left as-is and a warning is logged.
 
-Names may contain letters, digits, dots, underscores, and hyphens (`a-z`, `A-Z`, `0-9`, `._-`).
+`your-secret-key` is an example Obsidian secret name—use your real secret’s name from Obsidian’s Secrets settings in the placeholder.
 
 ### Example
 
@@ -64,7 +66,7 @@ JSON block (use a single fenced `json` code block in the same note, after the bo
   "transport": "http",
   "url": "https://mcp.example.com/mcp",
   "headers": {
-    "Authorization": "Bearer $secret:example_api_token"
+    "Authorization": "Bearer $secret:example-api-token"
   }
 }
 ```
