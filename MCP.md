@@ -41,7 +41,7 @@ You can reference Obsidian **secrets** inside string values with:
 
 `$secret:your-secret-key`
 
-![Obsidian Secrets settings: search field and a secret entry using a hyphenated name](assets/secret-example.png)
+<img src="assets/secret-example.png" alt="Obsidian Secrets settings: search field and a secret entry using a hyphenated name" width="400px">
 
 Steward resolves the name against the vault’s secret storage. If a name is missing, the placeholder is left as-is and a warning is logged.
 
