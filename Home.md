@@ -12,6 +12,7 @@ Steward is an autonomous AI agent for Obsidian, powered by Large Language Models
 - [Skills](https://github.com/googlicius/obsidian-steward/wiki/Skills) — Extend Steward with domain-specific knowledge for specialized tasks
 - [Guardrails](https://github.com/googlicius/obsidian-steward/wiki/Guardrails) — Restrict AI access to specific folders and files
 - [MCP](https://github.com/googlicius/obsidian-steward/wiki/MCP) — Connect Model Context Protocol servers and use their tools in conversations
+- [CLI](https://github.com/googlicius/obsidian-steward/wiki/CLI) — Local shell: transcript (`/>`) vs interactive (node-pty), installers, and interactive program list
 - [User-defined commands](https://github.com/googlicius/obsidian-steward/wiki/User-defined-commands) — Create custom commands to automate workflows
 - [Revert](https://github.com/googlicius/obsidian-steward/wiki/Revert) — Undo any action performed by Steward
 - [Settings](https://github.com/googlicius/obsidian-steward/wiki/Settings) — Plugin settings and configuration

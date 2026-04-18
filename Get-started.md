@@ -23,17 +23,18 @@ This is useful when you want to work within the context of a specific note, for 
 - **Change the model:** Type `m:` or `model:` in the input and select from the dropdown.
 - **Reference files and folders:** Type `@` after a command to search and attach files or folders as context for your request.
 - **Stop a running command:** Press `ESC` or type `Stop` in the command input.
-- **Revert changes:** Type `Undo` in the command input to revert the last change.
+- **Revert changes:** Type `Undo` in the command input to revert the last changes.
 
 ## Standard commands
 
 Type `/ ?` to see the full list of available commands. Steward has three standard (built-in) commands:
 
-| Command  | Description                 |
-| -------- | --------------------------- |
-| `search` | Search your vault for notes |
-| `speech` | Speech-related commands     |
-| `image`  | Image generation            |
+| Command  | Description                  |
+| -------- | ---------------------------- |
+| `search` | Search your vault for notes  |
+| `speech` | Speech-related commands      |
+| `image`  | Image generation             |
+| `/>`     | Local shell, transcript mode |
 
 Other capabilities like reading content, editing notes, managing vault files, and updating frontmatter are **tools** that Steward activates automatically for the specific task at hand. You don't need to invoke them directly — just describe what you want and Steward will use the right tools.
 
