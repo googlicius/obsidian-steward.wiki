@@ -26,7 +26,7 @@ Steward therefore uses:
 
 The **JavaScript** part of node-pty ships with the plugin; **native** `.node` binaries are platform-specific and must match your OS, CPU architecture, and **Node.js ABI** (module version). You can either **build node-pty from source** on your machine (see the [microsoft/node-pty](https://github.com/microsoft/node-pty) build instructions) or **install prebuilt** native addons instead of compiling.
 
-A widely used source of prebuilts is **[homebridge/node-pty-prebuilt-multiarch](https://github.com/homebridge/node-pty-prebuilt-multiarch)**—community-maintained release assets for **multiple platforms** and **Node versions** 
+A widely used source of prebuilts is **[homebridge/node-pty-prebuilt-multiarch](https://github.com/homebridge/node-pty-prebuilt-multiarch)**—community-maintained release assets for **multiple platforms** and **Node versions**
 
 **Easiest path:** the plugin writes two installer scripts into your **Steward folder** in the vault. They download a **pinned** tarball from that prebuilt-multiarch project and extract it (by default next to the script, under `node-pty-prebuilt`):
 
