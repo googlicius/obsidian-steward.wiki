@@ -30,8 +30,8 @@ A widely used source of prebuilts is **[homebridge/node-pty-prebuilt-multiarch](
 
 **Easiest path:** the plugin writes two installer scripts into your **Steward folder** in the vault. They download a **pinned** tarball from that prebuilt-multiarch project and extract it (by default next to the script, under `node-pty-prebuilt`):
 
-- `install-node-pty-runtime-latest.sh` — macOS, Linux, or Git Bash on Windows
-- `install-node-pty-runtime-latest.ps1` — Windows PowerShell
+- `install-node-pty-runtime.sh` — macOS, Linux, or Git Bash on Windows
+- `install-node-pty-runtime.ps1` — Windows PowerShell
 
 Run the one that matches your environment from your **vault root**. After a successful run, you can use real terminals inside Steward's input and Obsidian's editor.
 

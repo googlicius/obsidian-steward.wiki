@@ -36,7 +36,7 @@ Steward is an autonomous AI agent for Obsidian, powered by Large Language Models
 
 ### First steps
 
-1. Click the **"Open Steward chat"** icon in the ribbon to open the chat interface
+1. Click the **"Open chat"** icon in the ribbon to open the chat interface
 2. Type after the `/ ` (slash + space) to interact with Steward
 3. Type `/ ?` to see available commands
 
@@ -54,7 +54,9 @@ Steward/
 ├── Rules/          # Guardrails rules (one file per rule)
 ├── Skills/         # Agent skills for domain-specific knowledge
 ├── Trash/          # Stores deleted files
-└── Steward chat.md # Current active conversation
+├── install-node-pty-runtime.sh   # Downloads node-pty prebuilt (macOS, Linux, Git Bash)
+├── install-node-pty-runtime.ps1  # Downloads node-pty prebuilt (Windows PowerShell)
+└── Chat.md                       # Current active conversation
 ```
 
 ### Key features

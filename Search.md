@@ -2,7 +2,7 @@ Steward includes a built-in BM25-based search engine with relevant scoring and t
 
 ## Before you start
 
-You need to build the search index first. Open the Steward chat and run:
+You need to build the search index first. Open the chat and run:
 
 ```
 / Build search index

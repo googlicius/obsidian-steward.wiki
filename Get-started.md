@@ -2,8 +2,8 @@ This guide covers how to start a conversation with Steward, either directly in t
 
 ## Starting a conversation in the chat
 
-1. Click the **"Open Steward chat"** icon in the left ribbon to open the chat interface.
-2. A conversation note (`Steward chat.md`) opens in the Steward folder.
+1. Click the **"Open chat"** icon in the left ribbon to open the chat interface.
+2. A conversation note (`Chat.md`) opens in the Steward folder.
 3. Type after the `/ ` (slash + space) to start interacting with Steward.
 4. Type `/ ?` to see all available commands.
 
