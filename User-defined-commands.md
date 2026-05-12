@@ -10,6 +10,7 @@ Create a note in `Steward/Commands` and add your command YAML in a code block:
 
 ```yaml
 command_name: clean-up
+description: Example — one-line summary for Help.
 query_required: false
 model: gpt-4o # Optional: Specify a default model for all steps
 steps:
@@ -24,6 +25,7 @@ For commands that require user input:
 
 ```yaml
 command_name: ask
+description: General Q&A using instructions linked below.
 query_required: true
 tools:
   - switch_agent_capacity
@@ -40,6 +42,7 @@ steps:
 | Field            | Required | Description                                                                                                                                                                                                                         |
 | ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `command_name`   | Yes      | The name to invoke your command (e.g., `/clean-up`)                                                                                                                                                                                 |
+| `description`    | No       | Short text shown next to the command in `/ Help` (and similar listings)                                                                                                                                                             |
 | `query_required` | No       | If `true`, the command requires user input after the prefix                                                                                                                                                                         |
 | `model`          | No       | The model to use for all steps in this command                                                                                                                                                                                      |
 | `system_prompt`  | No       | Additional system prompts that apply to all steps (see [Adding system prompts](#adding-system-prompts))                                                                                                                             |
