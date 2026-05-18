@@ -170,18 +170,28 @@ These placeholders are replaced with actual values when the command executes:
 
 ## Community commands
 
-Try these ready-to-use commands from the community. Type `/ Help` or `/ ?` in the chat to access available guidelines and community commands, which can be fetched and installed directly into your `Steward/Commands` folder.
+The plugin ships a catalog of ready-to-use commands maintained in the [obsidian-steward](https://github.com/googlicius/obsidian-steward) repository (`community-UDCs`). You can **browse the catalog, install new commands, and update ones you already have** from the Steward chat.
 
-Example commands:
+### Browse and install from chat
 
-- **Ask** — A command that helps with general questions
-- **Plan** — Create a detailed plan (to-do list) and ask for user confirmation before executing
-- **Clean up** — Clean up conversation notes in the Steward/Conversations folder
-- **Flashcard ask** — Help with tasks from the flashcard above the cursor
-- **Word processor** — Process newly added English words or phrases (automated command example)
+1. Run **`/ Help`** or **`/ ?`**.
+2. Click **Browse community commands** under the User-defined commands section.
+3. The table lists each published bundle (one row can include several slash commands if they share the same markdown note). Columns include:
+   - **Your version** — read from the `version` field in the installed note’s frontmatter (or shown as not installed).
+   - **Latest version** — the version bundled with your plugin build for that catalog entry.
+   - **Actions** — status (**Not installed**, **Installed**, or **Update available**), plus:
+     - **Install** / **Update** / **Reinstall** — runs the built-in **`/update-command`** user-defined command with a JSON payload so the agent can download the correct files from GitHub and move them into `Steward/Commands` (including optional subfolders such as `Video/` when the catalog specifies them).
+     - **View** — opens the raw source file on GitHub for reading or verification.
+
+Installing or upgrading runs **`/update-command`** with full agent tools (including shell) so the model can download files from GitHub into a temporary folder and move them into `Commands`. Approve those tool steps if prompted.
+
+### Manual setup
+
+You can still copy command markdown into `Steward/Commands` yourself. The in-chat catalog is optional convenience on top of that workflow.
 
 ## Tips
 
+- From **`/ Help`**, use **Browse community commands** to install or refresh catalog commands without copying files from the repo manually.
 - Ask the AI to use the `todo_list` tool for complex tasks to get more deterministic results.
 - Link system prompts to a heading in the current note (e.g., `[[#Instructions]]`) to keep your prompts alongside the command definition. This makes editing easier and lets you use full markdown formatting.
 - Test your commands thoroughly by fine-tuning system prompts, providing constructed outputs, one or few-shot examples, and iterating until they work as expected.
