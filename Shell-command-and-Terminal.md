@@ -15,6 +15,15 @@ Type **`/>`** to start **shell mode**, then type your command. Steward chooses *
 - **When it applies:** the command starts with a supported **interactive program** (for example `vim`, `nvim`, or supported AI CLIs), and the **node-pty** native runtime is available.
 - **Setup:** requires the **node-pty** native runtime (prebuilt binaries) and a **local folder vault** so Steward can resolve the bundle path.
 
+## Steward runs shell commands
+
+Besides typing **`/>`** yourself, Steward's AI can also decide to run a shell command as part of answering your request.
+
+- **You always get to approve first.** Before any command runs, Steward shows you what it wants to execute and waits for you to press **Run**. Nothing happens on your machine until you confirm.
+- **Skipping confirmation with a whitelist.** If you use a [user-defined command](User-defined-commands.md) and its note includes a `cli.whitelist`, commands that match a whitelist entry will run without asking. A pattern ending with `*` matches any command that starts with that prefix (for example `echo*` matches `echo hello`). This only applies to regular (non-interactive) commands — interactive terminals always ask for confirmation.
+- **Output is kept tidy.** After a command finishes, Steward collapses its output into a foldable block so long logs don't clutter your conversation.
+- **Interactive terminals.** When a command needs a full terminal (for example `vim` or an AI CLI), Steward will let you know before opening it. Review the message and press **Run** when you're ready.
+
 ## What is node-pty, and why is it needed?
 
 **[microsoft/node-pty](https://github.com/microsoft/node-pty)** is a library that allocates a **pseudo-terminal** and runs a process attached to it. Many programs (editors, TUIs, REPLs) assume a TTY: they need cursor control, raw input, and window size updates. A normal pipe (transcript mode) cannot provide that.
