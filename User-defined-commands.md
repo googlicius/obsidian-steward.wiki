@@ -49,6 +49,7 @@ steps:
 | `tools`          | No       | Super Agent tool names allowed for this command; omit for full set. Example: `[switch_agent_capacity]` for chat-only until the user enables full tools. If more than five tools are listed, `activate_tools` is added when missing. |
 | `hidden`         | No       | If `true`, the command will not appear in the command menu                                                                                                                                                                          |
 | `triggers`       | No       | Automatically execute commands when files match specified criteria (see [Automated triggers](#automated-triggers))                                                                                                                  |
+| `cli`            | No       | Shell settings for commands that use the shell tool (see [CLI settings](#cli-settings))                                                                                                                                             |
 | `steps`          | Yes      | The sequence of built-in or user-defined commands to execute                                                                                                                                                                        |
 
 ### Step-level fields
@@ -107,6 +108,52 @@ Reference the content of other notes in your vault using Obsidian links:
 | `[[#Heading]]`          | Content under a heading in the **current note** (where the command is defined) |
 
 You can update the linked notes independently of your command definition.
+
+## CLI settings
+
+Commands that use the **shell** tool can define a root-level `cli` block to customize the local shell and to auto-approve specific model shell lines without a confirmation prompt.
+
+```yaml
+command_name: explain-video
+cli:
+  shell: /bin/zsh # optional
+  whitelist:
+    - 'yt-dlp*'
+    - 'Get-Content*'
+    - 'rm *_temp_transcript*'
+tools:
+  - shell
+steps:
+  - query: '$from_user'
+```
+
+### `cli.shell`
+
+Optional shell executable used when Steward starts a new session for this command. If omitted, Steward uses your global CLI shell setting.
+
+### `cli.whitelist`
+
+Optional list of patterns (up to 50). When the agent sends a shell command in **transcript mode**, a matching pattern skips the “run this command?” confirmation.
+
+Patterns are matched against the **trimmed** command line:
+
+| Pattern  | Matches                                               |
+| -------- | ----------------------------------------------------- |
+| No `*`   | Exact string only (`pwd` matches `pwd`, not `pwd -L`) |
+| With `*` | Glob-style: each `*` matches any run of characters    |
+
+Examples:
+
+- `Get-Content*` — prefix match (`Get-Content foo`, `Get-Content "a.txt"`)
+- `rm *_temp_transcript.en.srt` — `rm` with optional flags before that file
+- `rm *_temp_transcript*` — `rm` commands that reference `_temp_transcript` anywhere
+- `*_temp_transcript.en.srt` — any command that includes that filename
+
+Restrictions:
+
+- Each entry must include at least one literal (non-`*`) character.
+- Empty shell lines never match.
+- Commands that run in **interactive terminal mode** always require confirmation, even if whitelisted.
 
 ## Automated triggers
 
