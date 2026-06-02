@@ -11,6 +11,18 @@ Skills are markdown files in the `Steward/Skills` folder. Each skill has:
 
 When the AI needs domain-specific knowledge, it reads the skill file using the read_content tool so it can handle tasks more effectively.
 
+## Standard skills
+
+**Standard skills** are skills shipped with Steward. They cover specific plugin tasks, such as editing tables, building stateful widgets, turn-based widget play, updating conversation titles, and similar tasks.
+
+Steward **creates and maintains** them under `Steward/Skills` automatically. You do not need to download or copy them yourself. When you install Steward or upgrade to a newer version, Steward may **update** a standard skill if its bundled version is newer than the copy in your vault (based on the `version` field in frontmatter).
+
+Standard skills are often referenced in **tool instructions** so the model knows when to load extra domain knowledge.
+
+The AI reads these skills on demand via `content_reading` when a task matches. You can also ask Steward to use a specific standard skill explicitly.
+
+Standard skills are placed the repo under [`standard-skills/`](https://github.com/googlicius/obsidian-steward/tree/main/standard-skills); the plugin bundles them at build time.
+
 ## Using skills
 
 Skills are read **on demand** when the AI detects a relevant task. You can also ask Steward to use a specific skill explicitly:
@@ -36,6 +48,8 @@ enabled: false
 The skill is active when `enabled` is omitted or `true`. Older skills that still use `disabled: true` are treated as disabled when `enabled` is not set.
 
 ## Community skills
+
+Community skills are **optional** add-ons—you install them yourself. Standard skills (above) are included with Steward and live in the same `Steward/Skills` folder.
 
 You can find ready-to-use skills for Obsidian from the community:
 
