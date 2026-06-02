@@ -10,6 +10,7 @@ Welcome. This wiki holds topic guides for Steward.
 - [Update frontmatter](https://github.com/googlicius/obsidian-steward/wiki/Update-frontmatter) — Update YAML frontmatter properties of notes
 - [Search](https://github.com/googlicius/obsidian-steward/wiki/Search) — Fast BM25-based search with AI-powered natural language queries
 - [Skills](https://github.com/googlicius/obsidian-steward/wiki/Skills) — Extend Steward with domain-specific knowledge for specialized tasks
+- [Memory](https://github.com/googlicius/obsidian-steward/wiki/Memory) — Per-tool additional guidelines in `Steward/Memory/Tool instructions.md`
 - [Guardrails](https://github.com/googlicius/obsidian-steward/wiki/Guardrails) — Restrict AI access to specific folders and files
 - [MCP](https://github.com/googlicius/obsidian-steward/wiki/MCP) — Connect Model Context Protocol servers and use their tools in conversations
 - [Shell command & Terminal](https://github.com/googlicius/obsidian-steward/wiki/Shell-command-and-Terminal) — Local shell: transcript (`/>`) vs interactive (node-pty), installers, and interactive program list
