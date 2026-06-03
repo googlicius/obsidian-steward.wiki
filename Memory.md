@@ -26,7 +26,7 @@ On first run, Steward creates the folder and starter **`Agent.md`** and **`Tool 
 2. **Memory guidelines**: Valid `tool_instruction` YAML blocks in `Tool instructions.md` add more bullet points for the matching tool.
 3. **When they apply**: Memory guidelines are merged into the system prompt for **active** tools only (same timing as [Guardrails](Guardrails.md) rule text for tools). They apply on the next agent turn after the file is loaded or updated.
 
-Hard-coded tool and Memory guidelines are combined per tool;
+Hard-coded guidelines appear directly under each tool heading in **Tool → Guidelines**; **Guardrails** and **Memory** use their own subheadings when present.
 
 ### Block format
 
@@ -81,6 +81,6 @@ guidelines:
 1. The model activates `shell` (or it is already active) via `activate_tools`.
 2. The activate result reminds the model that supplemental guidelines can be edited in `Steward/Memory/Tool instructions.md`.
 3. When the model calls the **shell** tool, Steward shows your command for confirmation as usual; Memory does not rewrite commands automatically.
-4. On each agent turn, the **shell** section of the tools prompt includes both built-in shell guidelines and the RTK-related lines from Memory, so the model tends to choose `rtk git status` instead of raw `git status` without you repeating the preference every chat.
+4. On each agent turn, the **shell** entry under **Tool → Guidelines** lists built-in bullets first, then **Guardrails** and **Memory** subsections when present; Memory lines come from `Tool instructions.md`, so the model tends to choose `rtk git status` instead of raw `git status` without you repeating the preference every chat.
 
 Transcript and interactive shell behavior are described in [Shell command & Terminal](Shell-command-and-Terminal.md). Memory only affects **instructions in context**, not automatic command wrapping.
