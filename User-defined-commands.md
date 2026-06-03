@@ -4,6 +4,8 @@ You can create your own commands to automate workflows and combine multiple buil
 
 User-defined commands are YAML blocks in markdown files inside the `Steward/Commands` folder. Each command can specify a sequence of steps to execute. These commands are available with autocomplete and work just like built-in commands.
 
+For why Steward uses YAML fences in notes (instead of separate config files or frontmatter only), see [YAML blocks in markdown](YAML-blocks-in-markdown).
+
 ## Basic structure
 
 Create a note in `Steward/Commands` and add your command YAML in a code block:

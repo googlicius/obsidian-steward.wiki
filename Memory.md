@@ -6,6 +6,8 @@ Extra guidelines per tool that are merged into the agent prompt when those tools
 
 The Memory notes are meant for the **model** (and you when you want to tune behavior). Steward reads validated YAML blocks from the file; prose above or between blocks is for the model only and is not parsed as guidelines.
 
+See [YAML blocks in markdown](YAML-blocks-in-markdown) for the shared pattern (fences, validation, and the `status` field).
+
 ### Location
 
 | Item | Path |
@@ -24,7 +26,7 @@ On first run, Steward creates the folder and starter **`Agent.md`** and **`Tool 
 
 1. **Built-in guidelines**: Each tool already has descriptions and guidelines in Steward. Those are always the baseline.
 2. **Memory guidelines**: Valid `tool_instruction` YAML blocks in `Tool instructions.md` add more bullet points for the matching tool.
-3. **When they apply**: Memory guidelines are merged into the system prompt for **active** tools only (same timing as [Guardrails](Guardrails.md) rule text for tools). They apply on the next agent turn after the file is loaded or updated.
+3. **When they apply**: Memory guidelines are merged into the system prompt for **active** tools only (same timing as [Guardrails](Guardrails) rule text for tools). They apply on the next agent turn after the file is loaded or updated.
 
 Hard-coded guidelines appear directly under each tool heading in **Tool → Guidelines**; **Guardrails** and **Memory** use their own subheadings when present.
 
@@ -83,4 +85,4 @@ guidelines:
 3. When the model calls the **shell** tool, Steward shows your command for confirmation as usual; Memory does not rewrite commands automatically.
 4. On each agent turn, the **shell** entry under **Tool → Guidelines** lists built-in bullets first, then **Guardrails** and **Memory** subsections when present; Memory lines come from `Tool instructions.md`, so the model tends to choose `rtk git status` instead of raw `git status` without you repeating the preference every chat.
 
-Transcript and interactive shell behavior are described in [Shell command & Terminal](Shell-command-and-Terminal.md). Memory only affects **instructions in context**, not automatic command wrapping.
+Transcript and interactive shell behavior are described in [Shell command & Terminal](Shell-command-and-Terminal). Memory only affects **instructions in context**, not automatic command wrapping.

@@ -7,6 +7,7 @@ Skills are compatible with the [Agent Skills specification](https://agentskills.
 Skills are markdown files in the `Steward/Skills` folder. Each skill has:
 
 - **Frontmatter** with `name` and `description` fields
+- Optional **`tools`** — a list of tool names (e.g. `show_widget`, `edit`). Tool-specific skills appear in the skill catalog only while those tools are **active** in the conversation; general skills omit `tools` and are always listed when enabled.
 - **Body content** with instructions and knowledge about a specific topic
 
 When the AI needs domain-specific knowledge, it reads the skill file using the read_content tool so it can handle tasks more effectively.
