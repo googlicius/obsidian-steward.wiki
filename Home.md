@@ -14,6 +14,7 @@ Welcome. This wiki holds topic guides for Steward.
 - [Guardrails](Guardrails) - Restrict AI access to specific folders and files
 - [MCP](MCP) - Connect Model Context Protocol servers and use their tools in conversations
 - [Shell command & Terminal](Shell-command-and-Terminal) - Local shell: transcript (`/>`) vs interactive (node-pty), installers, and interactive program list
+- [Widgets and visualizations](Widgets-and-visualizations) - Inline HTML/SVG widgets, iframe rendering, state, assets, and updates
 - [User-defined commands](User-defined-commands) - Create custom commands to automate workflows
 - [Revert](Revert) - Undo any action performed by Steward
 - [Settings](Settings) - Plugin settings and configuration

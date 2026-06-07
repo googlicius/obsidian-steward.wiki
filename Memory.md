@@ -10,11 +10,11 @@ See [YAML blocks in markdown](YAML-blocks-in-markdown) for the shared pattern (f
 
 ### Location
 
-| Item | Path |
-| ---- | ---- |
-| Folder | `Steward/Memory/` |
-| Agent guide | `Steward/Memory/Agent.md` — how to edit tool instructions (for the model) |
-| Tool instructions | `Steward/Memory/Tool instructions.md` |
+| Item              | Path                                                                      |
+| ----------------- | ------------------------------------------------------------------------- |
+| Folder            | `Steward/Memory/`                                                         |
+| Agent guide       | `Steward/Memory/Agent.md` — how to edit tool instructions (for the model) |
+| Tool instructions | `Steward/Memory/Tool instructions.md`                                     |
 
 On first run, Steward creates the folder and starter **`Agent.md`** and **`Tool instructions.md`** if they do not exist. Saving or editing **Tool instructions** triggers validation; frontmatter `status` is updated automatically (`Valid` or `Invalid: …`).
 
@@ -34,12 +34,12 @@ Hard-coded guidelines appear directly under each tool heading in **Tool → Guid
 
 Each guideline set is a ` ```yaml ` fence with `name: tool_instruction`:
 
-| Field | Required | Description |
-| ----- | -------- | ----------- |
-| `name` | Yes | Must be `tool_instruction` |
-| `tool` | Yes | Tool id (e.g. `shell`, `grep`, `edit`), must match a Steward tool name |
-| `enabled` | No | `false` skips this block. Default `true` |
-| `guidelines` | Yes | List of strings; one guideline per line |
+| Field        | Required | Description                                                            |
+| ------------ | -------- | ---------------------------------------------------------------------- |
+| `name`       | Yes      | Must be `tool_instruction`                                             |
+| `tool`       | Yes      | Tool id (e.g. `shell`, `grep`, `edit`), must match a Steward tool name |
+| `enabled`    | No       | `false` skips this block. Default `true`                               |
+| `guidelines` | Yes      | List of strings; one guideline per line                                |
 
 The whole note can be disabled with `enabled: false` in frontmatter (same pattern as guardrails and skills).
 

@@ -10,7 +10,7 @@ YAML blocks inside a note give you both:
 - **Context in one place** — Prose, headings, and Obsidian links can live in the same note as the definition. [User-defined commands](User-defined-commands) often keep system prompts under headings below the YAML block and reference them with `[[#Heading]]`.
 - **Obsidian-native editing** — No plugin-specific file type. Copy, search, link, and version-control notes the way you already work.
 
-Steward uses this pattern for [user-defined commands](User-defined-commands), [Memory tool instructions](Memory), widget project definitions (Widget page coming soon), guardrails rules, and other features that need more structure than a single property list.
+Steward uses this pattern for [user-defined commands](User-defined-commands), [Memory tool instructions](Memory), [widget project definitions](Widgets-and-visualizations), guardrails rules, and other features that need more structure than a single property list.
 
 ## Why not frontmatter only?
 
@@ -18,12 +18,12 @@ Note **frontmatter** (YAML between `---` at the top of a file) works well for si
 
 Many Steward features need more than that:
 
-| Need | Why frontmatter falls short |
-| ---- | --------------------------- |
-| Nested structures | Commands have `steps` arrays, each step with its own fields; widgets split manifest, actions, actors, and agents across blocks. |
+| Need                             | Why frontmatter falls short                                                                                                                                      |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nested structures                | Commands have `steps` arrays, each step with its own fields; widgets split manifest, actions, actors, and agents across blocks.                                  |
 | Multiple definitions in one note | One command file can define several slash commands, each in its own YAML fence. [Memory](Memory) can hold many `tool_instruction` blocks—one per tool (or more). |
-| Mixed machine and human content | Tool instructions use YAML for guidelines while headings and prose explain intent to you and the model. Frontmatter cannot hold that body content. |
-| Large or repeated blocks | Long guideline lists or multi-step workflows are easier to read and edit in dedicated fences than crammed into a single frontmatter document. |
+| Mixed machine and human content  | Tool instructions use YAML for guidelines while headings and prose explain intent to you and the model. Frontmatter cannot hold that body content.               |
+| Large or repeated blocks         | Long guideline lists or multi-step workflows are easier to read and edit in dedicated fences than crammed into a single frontmatter document.                    |
 
 Frontmatter is still used where it fits: **`status`** (validation result), **`enabled`**, **`version`**, and similar note-level flags. The heavy structure lives in YAML fences in the note body.
 
@@ -48,10 +48,10 @@ You can combine several blocks in one file—for example, multiple commands in `
 
 When a note that Steward manages is **saved or edited**, the plugin re-parses its YAML blocks, validates them, and updates the note’s frontmatter **`status`** field:
 
-| `status` value | Meaning |
-| -------------- | ------- |
-| `✅ Valid` | All required blocks parsed and passed validation. |
-| `Invalid: …` | One or more errors (syntax, unknown fields, wrong block type, schema mismatch). The message summarizes what to fix. |
+| `status` value | Meaning                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `✅ Valid`     | All required blocks parsed and passed validation.                                                                   |
+| `Invalid: …`   | One or more errors (syntax, unknown fields, wrong block type, schema mismatch). The message summarizes what to fix. |
 
 This applies when **you** save the file and when **Steward** (or the model via the edit tool) updates the YAML. After editing a definition, re-open or re-read the note and check `status` before relying on the change.
 
@@ -59,11 +59,11 @@ If validation fails, Steward does not load the invalid blocks for that feature u
 
 ## Where YAML blocks are used
 
-| Feature | Wiki | Typical location |
-| ------- | ---- | ---------------- |
-| User-defined commands | [User-defined commands](User-defined-commands) | `Steward/Commands/` |
-| Tool instructions (Memory) | [Memory](Memory) | `Steward/Memory/Tool instructions.md` |
-| Widget project definitions | _(documentation coming soon)_ | Widget project `Widget.md` |
+| Feature                    | Wiki                                                     | Typical location                      |
+| -------------------------- | -------------------------------------------------------- | ------------------------------------- |
+| User-defined commands      | [User-defined commands](User-defined-commands)           | `Steward/Commands/`                   |
+| Tool instructions (Memory) | [Memory](Memory)                                         | `Steward/Memory/Tool instructions.md` |
+| Widget project definitions | [Widgets and visualizations](Widgets-and-visualizations) | Widget project `Widget.md`            |
 
 For field-level reference and examples, use the feature pages above. This page describes the shared **YAML-in-markdown** pattern they all use.
 
