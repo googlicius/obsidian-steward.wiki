@@ -1,10 +1,10 @@
 Steward can render **inline HTML and SVG widgets** in your conversation-animations, interactive demos, diagrams, and simple games. Ask in natural language; the agent uses the built-in **show_widget** tool to create and display them in a **sandboxed iframe** inside your chat note.
 
-**HTML project widgets** live under `Steward/Widgets/{widgetId}/` as multi-file projects (`index.html`, `style.css`, `main.js`, `Widget.md`, etc.). They persist across conversations and hot-reload when project files change. **SVG widgets** are self-contained vector graphics rendered inline without a project folder.
+**HTML project widgets** live under `Steward/Widgets/{widgetId}/` as multi-file projects (`index.html`, `style.css`, `main.js`, `Definition.md`, etc.). They persist across conversations and hot-reload when project files change. **SVG widgets** are self-contained vector graphics rendered inline without a project folder.
 
 To find a widget again later, save it as an **artifact** (`.art` note under `Steward/Artifacts/`). Artifacts are lightweight bookmarks that open in Steward's **reading view** and render the live widget from its project folder.
 
-For YAML block structure in `Widget.md`, see [YAML blocks in markdown](YAML-blocks-in-markdown).
+For YAML block structure in `Definition.md`, see [YAML blocks in markdown](YAML-blocks-in-markdown).
 
 ## How widgets are rendered
 
@@ -13,7 +13,7 @@ For YAML block structure in `Widget.md`, see [YAML blocks in markdown](YAML-bloc
 When the agent calls **show_widget** in **project mode**, Steward:
 
 1. Writes project files under `{stewardFolder}/Widgets/{widgetId}/` (`widgetId` = slugified name + short unique suffix).
-2. Creates `Widget.md` with a host-maintained **manifest** YAML block at the top of the note body.
+2. Creates `Definition.md` with a host-maintained **manifest** YAML block at the top of the note body.
 3. Appends a `stw-widget-project` fence to the conversation note:
 
 ````markdown
@@ -64,7 +64,7 @@ The filename is based on the widget name (for example `Tic Tac Toe.art`). If ano
 
 |              | Project folder (`Steward/Widgets/`)                              | Artifact (`Steward/Artifacts/`)                                          |
 | ------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| **Contains** | Source files, `Widget.md`, `state.json`                          | Same reading-note body as **Open in new tab** (frontmatter + fence only) |
+| **Contains** | Source files, `Definition.md`, `state.json`                      | Same reading-note body as **Open in new tab** (frontmatter + fence only) |
 | **Purpose**  | Build and edit the widget                                        | Find and reopen the widget quickly from one folder                       |
 | **Opens in** | Editor (for source files) or reading view (generated `.md` note) | Steward **reading view** (`.art` extension)                              |
 
@@ -93,11 +93,11 @@ On disk, `state.json` looks like:
 
 Your widget supplies only the inner `data` object via `setState`. The widget must call `setState` after every meaningful user action; otherwise state is not persisted and `state.json` never appears.
 
-**Assets:** only vault paths listed under `assets:` in the manifest YAML block in `Widget.md` can be loaded. Reference them in HTML/CSS as `asset:Images/photo.png`, or resolve dynamically with `await window.stw.getAsset(id)`.
+**Assets:** only vault paths listed under `assets:` in the manifest YAML block in `Definition.md` can be loaded. Reference them in HTML/CSS as `asset:Images/photo.png`, or resolve dynamically with `await window.stw.getAsset(id)`.
 
 For implementation patterns (`main.js`, manifest fields, asset rules), see the bundled [**stateful-widget** skill](https://github.com/googlicius/obsidian-steward/blob/main/standard-skills/widget/stateful-widget/SKILL.md) (also copied to `Steward/Skills/stateful-widget/SKILL.md` in your vault).
 
-Turn-based widgets (play vs AI, chess, poker, etc.) add **registerAction** and extra YAML blocks in `Widget.md`; see [**interactive-widget**](https://github.com/googlicius/obsidian-steward/blob/main/standard-skills/widget/interactive-widget/SKILL.md).
+Turn-based widgets (play vs AI, chess, poker, etc.) add **registerAction**, **registerQuery**, and extra YAML blocks in `Definition.md`. See [Interactive widgets](Interactive-widgets) for turn flow, session lifecycle, and `Definition.md` schema, or the bundled [**interactive-widget** skill](https://github.com/googlicius/obsidian-steward/blob/main/standard-skills/widget/interactive-widget/SKILL.md).
 
 ## Updating a widget
 
@@ -110,18 +110,18 @@ After a project widget is created, ask Steward to change it in natural language-
 
 Steward reads the project under `Steward/Widgets/{widgetId}/` (via **content_reading**) and applies changes with **edit**. Hot-reload updates the iframe in your open note.
 
-You can also open and edit files yourself (`index.html`, `main.js`, `style.css`). To add vault images or raise size limits, edit the **manifest** block in `Widget.md` (`assets`, `maxAssetSize`)-see the [stateful-widget skill](https://github.com/googlicius/obsidian-steward/blob/main/standard-skills/widget/stateful-widget/SKILL.md).
+You can also open and edit files yourself (`index.html`, `main.js`, `style.css`). To add vault images or raise size limits, edit the **manifest** block in `Definition.md` (`assets`, `maxAssetSize`)-see the [stateful-widget skill](https://github.com/googlicius/obsidian-steward/blob/main/standard-skills/widget/stateful-widget/SKILL.md).
 
-Do not remove or replace the host-maintained **manifest** YAML fence at the top of `Widget.md`. Additional blocks (`actions`, `actors`, `agent`) belong **below** it.
+Do not remove or replace the host-maintained **manifest** YAML fence at the top of `Definition.md`. Additional blocks (`actions`, `actors`, `agent`) belong **below** it.
 
 ## Standard skills for widgets
 
 Steward ships two **standard skills** for widget work:
 
-| Skill                  | When it applies                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------ |
-| **stateful-widget**    | Interactive HTML projects where clicks, forms, or game state must survive reopening the note     |
-| **interactive-widget** | Turn-based play where humans and models take turns (after stateful-widget patterns are in place) |
+| Skill                  | When it applies                                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **stateful-widget**    | HTML projects where clicks, forms, or game state must survive reopening the note                           |
+| **interactive-widget** | Turn-based play where humans and models take turns — details in [Interactive widgets](Interactive-widgets) |
 
 Steward **creates and updates** these automatically under `Steward/Skills/` when you install or upgrade the plugin (same as other [standard skills](Skills)). The agent reads them via **content_reading** when building or fixing widgets.
 
@@ -136,13 +136,13 @@ Source copies in the repo:
 
 ### Assets aren't showing in the widget
 
-Check the **`assets:`** list in the manifest YAML block at the top of `Widget.md`. Every vault path you reference (e.g. `asset:Images/photo.png` in HTML or CSS) must appear there. After adding paths, save the note and reopen the conversation if the iframe does not hot-reload.
+Check the **`assets:`** list in the manifest YAML block at the top of `Definition.md`. Every vault path you reference (e.g. `asset:Images/photo.png` in HTML or CSS) must appear there. After adding paths, save the note and reopen the conversation if the iframe does not hot-reload.
 
 If files are large, raise **`maxAssetSize`** in the same manifest block (default is `5MB`).
 
 ### Widget behavior isn't as expected
 
-Describe the problem and ask Steward to **edit** the widget project. Point to the widget by name or open `Steward/Widgets/{widgetId}/Widget.md` and link to the project in your message.
+Describe the problem and ask Steward to **edit** the widget project. Point to the widget by name or open `Steward/Widgets/{widgetId}/Definition.md` and link to the project in your message.
 
 For turn-based or AI-play bugs, mention whether the widget should use model turns so Steward loads **interactive-widget** as well.
 

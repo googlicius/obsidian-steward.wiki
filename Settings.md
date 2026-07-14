@@ -139,7 +139,7 @@ If the provider is missing a key (or the Obsidian secret name is wrong), chat an
 
 ### Intent classification errors
 
-Intent classification is **enabled by default**. Errors often mean:
+Intent classification is **disabled by default**. Errors often mean:
 
 - The **embedding model** is set but the provider has no key, or the provider does not support embeddings.
 - The embedding model string is malformed.

@@ -59,11 +59,11 @@ If validation fails, Steward does not load the invalid blocks for that feature u
 
 ## Where YAML blocks are used
 
-| Feature                    | Wiki                                                     | Typical location                      |
-| -------------------------- | -------------------------------------------------------- | ------------------------------------- |
-| User-defined commands      | [User-defined commands](User-defined-commands)           | `Steward/Commands/`                   |
-| Tool instructions (Memory) | [Memory](Memory)                                         | `Steward/Memory/Tool instructions.md` |
-| Widget project definitions | [Widgets and visualizations](Widgets-and-visualizations) | Widget project `Widget.md`            |
+| Feature                    | Wiki                                                                                                 | Typical location                      |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| User-defined commands      | [User-defined commands](User-defined-commands)                                                       | `Steward/Commands/`                   |
+| Tool instructions (Memory) | [Memory](Memory)                                                                                     | `Steward/Memory/Tool instructions.md` |
+| Widget project definitions | [Widgets and visualizations](Widgets-and-visualizations), [Interactive widgets](Interactive-widgets) | Widget project `Definition.md`        |
 
 For field-level reference and examples, use the feature pages above. This page describes the shared **YAML-in-markdown** pattern they all use.
 

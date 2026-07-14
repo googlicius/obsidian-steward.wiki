@@ -15,6 +15,7 @@ Welcome. This wiki holds topic guides for Steward.
 - [MCP](https://github.com/googlicius/obsidian-steward/wiki/MCP) - Connect Model Context Protocol servers and use their tools in conversations
 - [Shell command & Terminal](https://github.com/googlicius/obsidian-steward/wiki/Shell-command-and-Terminal) - Local shell: transcript (`/>`) vs interactive (node-pty), installers, and interactive program list
 - [Widgets and visualizations](https://github.com/googlicius/obsidian-steward/wiki/Widgets-and-visualizations) - Inline HTML/SVG widgets, iframe rendering, state, assets, and updates
+- [Interactive widgets](https://github.com/googlicius/obsidian-steward/wiki/Interactive-widgets) - Turn-based widgets with human and model actors, actions, queries, and Playground
 - [User-defined commands](https://github.com/googlicius/obsidian-steward/wiki/User-defined-commands) - Create custom commands to automate workflows
 - [Revert](https://github.com/googlicius/obsidian-steward/wiki/Revert) - Undo any action performed by Steward
 - [Settings](https://github.com/googlicius/obsidian-steward/wiki/Settings) - Plugin settings and configuration
